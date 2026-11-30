@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private GridView grid; private ListView list; private TextView count;
     @Override public void onCreate(Bundle state) { super.onCreate(state); setContentView(R.layout.activity_main); grid=findViewById(R.id.parkGrid); list=findViewById(R.id.parkList); count=findViewById(R.id.resultCount);
         Spinner spinner=findViewById(R.id.filterSpinner); List<String> filters=new ArrayList<>(); filters.add("Toutes les provinces"); for(Park p:parks) if(!filters.contains(p.province)) filters.add(p.province);
-        'ArrayAdapter<String> filterAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, filters) {
+        ArrayAdapter<String> filterAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, filters) {
             private TextView styledText(String value, int padding) {
                 TextView text = new TextView(MainActivity.this);
                 text.setText(value);
@@ -42,18 +42,19 @@ public class MainActivity extends AppCompatActivity {
             }
             @Override public View getDropDownView(int position, View recycled, ViewGroup parent) {
                 TextView row = styledText(getItem(position), 16);
-                row.setBackgroundColor(0xFF103341);
+                row.setBackgroundColor(0xFF123B70);
                 return row;
             }
         };
-        spinner.setAdapter(filterAdapter);'
+        spinner.setAdapter(filterAdapter);
         spinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){ public void onNothingSelected(android.widget.AdapterView<?> a){} public void onItemSelected(android.widget.AdapterView<?> a,View v,int pos,long id){filter(pos==0?"Toutes les provinces":filters.get(pos));}});
         grid.setOnItemClickListener((p,v,pos,id)->show(visible.get(pos))); list.setOnItemClickListener((p,v,pos,id)->show(visible.get(pos))); refresh(); }
     private void filter(String province){visible.clear(); for(Park p:parks)if(province.equals("Toutes les provinces")||p.province.equals(province))visible.add(p); refresh();}
-    private void refresh(){count.setText(visible.size()+" PARC"+(visible.size()==1?"":"S")+" À EXPLORER"); grid.setAdapter(new BaseAdapter(){public int getCount(){return visible.size();} public Object getItem(int p){return visible.get(p);} public long getItemId(int p){return p;} public View getView(int pos,View cv,ViewGroup parent){Park park=visible.get(pos); LinearLayout box=new LinearLayout(MainActivity.this);box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.CENTER);box.setPadding(8,12,8,12);box.setBackgroundColor(0xFF103341);TextView index=new TextView(MainActivity.this);index.setText(String.format(java.util.Locale.getDefault(),"%02d",pos+1));index.setTextColor(0xFF00F59B);index.setTextSize(13);index.setTypeface(null,1);TextView title=new TextView(MainActivity.this);title.setText(park.name);title.setTextColor(0xFFF4FBFF);title.setTextSize(16);title.setTypeface(null,1);title.setGravity(Gravity.CENTER);TextView sub=new TextView(MainActivity.this);sub.setText(park.province);sub.setTextColor(0xFFFFD400);sub.setTextSize(12);sub.setGravity(Gravity.CENTER);box.addView(index);box.addView(title);box.addView(sub);return box;}});
+    private void refresh(){count.setText(visible.size()+" PARC"+(visible.size()==1?"":"S")+" À EXPLORER"); grid.setAdapter(new BaseAdapter(){public int getCount(){return visible.size();} public Object getItem(int p){return visible.get(p);} public long getItemId(int p){return p;} public View getView(int pos,View cv,ViewGroup parent){Park park=visible.get(pos); LinearLayout box=new LinearLayout(MainActivity.this);box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.CENTER);box.setPadding(8,12,8,12);box.setBackgroundColor(0xFF123B70);TextView index=new TextView(MainActivity.this);index.setText(String.format(java.util.Locale.getDefault(),"%02d",pos+1));index.setTextColor(0xFF00A86B);index.setTextSize(13);index.setTypeface(null,1);TextView title=new TextView(MainActivity.this);title.setText(park.name);title.setTextColor(0xFFF4FBFF);title.setTextSize(16);title.setTypeface(null,1);title.setGravity(Gravity.CENTER);TextView sub=new TextView(MainActivity.this);sub.setText(park.province);sub.setTextColor(0xFFFCD116);sub.setTextSize(12);sub.setGravity(Gravity.CENTER);box.addView(index);box.addView(title);box.addView(sub);return box;}});
         list.setAdapter(new ArrayAdapter<Park>(this,android.R.layout.simple_list_item_2,android.R.id.text1,visible){@Override public View getView(int pos,View cv,ViewGroup parent){View row=super.getView(pos,cv,parent);Park p=getItem(pos);((TextView)row.findViewById(android.R.id.text1)).setText(p.name);((TextView)row.findViewById(android.R.id.text1)).setTextColor(0xFFF4FBFF);((TextView)row.findViewById(android.R.id.text2)).setText(p.province+" · "+p.detail);((TextView)row.findViewById(android.R.id.text2)).setTextColor(0xFF91AEB8);row.setBackgroundColor(0xFF071D2B);return row;}}); }
     private void show(Park p){Toast.makeText(this,p.name+" — "+p.detail,Toast.LENGTH_LONG).show();}
 }
+
 
 
 
